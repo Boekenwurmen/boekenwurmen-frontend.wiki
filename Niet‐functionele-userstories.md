@@ -1,4 +1,4 @@
-NIET-FUNCTIONELE user stories (NF) (20)
+NIET-FUNCTIONELE user stories (NF) (20)  
 86. Als speler wil ik dat het spel blijft werken zonder internetverbinding.  
 87. Als speler wil ik dat laadtijden tussen scènes < 2 seconden zijn.  
 88. Als speler wil ik automatische dark mode op basis van systeeminrichting.  
