@@ -1,4 +1,5 @@
 # Branching model voor dit project:
+Deze repository maakt gebruik van het Gitflow branching model, een gestructureerde aanpak voor projecten die regelmatig releases oplevert. Het doel van dit model is om de development te scheiden van de stabiele releases.
 <img width="707" height="434" alt="image" src="https://github.com/user-attachments/assets/64a19355-d07c-423b-9286-4e4d63204c5d" />
 
 ## Het creëren van een feature branch:
