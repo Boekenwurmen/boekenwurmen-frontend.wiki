@@ -3,7 +3,7 @@
 
 ## Het creëren van een feature branch:
 
-### De volgende stappen beschrijven de standaard workflow voor het ontwikkelen en integreren van een nieuwe feature. Features worden altijd gecreëerd vanuit de `develop`-branch en terug gemerged in `develop`.
+De volgende stappen beschrijven de standaard workflow voor het ontwikkelen en integreren van een nieuwe feature. Features worden altijd gecreëerd vanuit de `develop`-branch en terug gemerged in `develop`.
 
 | Actie | Commando | Toelichting |
 | :--- | :--- | :--- |
@@ -26,3 +26,17 @@ De Release-branch wordt aangemaakt wanneer de `develop`-branch de verwachte feat
 | **Afronden (Develop Merge)** | `git checkout develop` <br> `git merge --no-ff release/1.0` | Merge de Release **terug** naar `develop`. Dit zorgt ervoor dat alle bugfixes ook in de volgende ontwikkelcyclus zitten. |
 | **Release Afsluiten** | `git branch -d release/1.0` | Verwijder de lokale Release branch nadat deze is gemerged. |
 | **Pushen** | `git push origin master --tags` <br> `git push origin develop` | Push de bijgewerkte hoofdbranches en de nieuwe tags naar de remote. |
+
+## Het creëren van een hotfix:
+
+Een Hotfix-branch wordt direct vanuit de master-branch aangemaakt om een bug te fixen die in de productie staat. De fix moet na afronding gemerged worden in de master **en** develop branch.
+
+| Actie | Commando | Toelichting |
+| :--- | :--- | :--- |
+| **Start Hotfix** | `git checkout -b hotfix/kritieke-bug master` | Maak de Hotfix branch vanuit de **`master`**-branch. |
+| **Fixen & Committen** | *Fix de bug en commit.* | |
+| **Afronden (Master Merge)** | `git checkout master` <br> `git merge --no-ff hotfix/kritieke-bug` | Merge de fix naar `master` (productie). **--no-ff** is cruciaal voor Gitflow. |
+| **Taggen** | `git tag -a v1.0.1 -m "Hotfix for kritieke bug"` | Geef `master` een nieuwe, hogere patch-versie. |
+| **Afronden (Develop Merge)** | `git checkout develop` <br> `git merge --no-ff hotfix/kritieke-bug` | Merge de fix **terug** naar `develop`. Dit voorkomt dat de bug in de volgende release terugkomt. |
+| **Hotfix Afsluiten** | `git branch -d hotfix/kritieke-bug` | Verwijder de lokale Hotfix branch nadat deze is gemerged. |
+| **Pushen** | `git push origin master --tags` <br> `git push origin develop` | Push de opgeloste code en de nieuwe tags naar de remote servers. |
