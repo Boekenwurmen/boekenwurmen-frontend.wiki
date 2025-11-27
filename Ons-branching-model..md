@@ -1,4 +1,4 @@
-# Ons Branching model voor dit project ziet er als volgt uit:
+# Ons Branching model voor dit project:
 
 <img width="707" height="434" alt="image" src="https://github.com/user-attachments/assets/64a19355-d07c-423b-9286-4e4d63204c5d" />
 
