@@ -1,4 +1,7 @@
-# Branching model voor dit project:
+# Ons Branching model voor dit project ziet er als volgt uit:
+
+<img width="707" height="434" alt="image" src="https://github.com/user-attachments/assets/64a19355-d07c-423b-9286-4e4d63204c5d" />
+
 Deze repository maakt gebruik van het Gitflow branching model, een gestructureerde aanpak voor projecten die regelmatig releases oplevert. Het doel van dit model is om de development te scheiden van de stabiele releases.
 
 ## Het model werkt met twee permanente branches:
@@ -8,8 +11,6 @@ De main bevat de productie-ready code. Hier worden alleen de releases en de hotf
 
 ### **Develop**:  
 Deze branche bevat de meest recente code die vanuit de features komen. Dit is ook de branch waar de features uit starten en in gemerged worden, daarnaast is het ook de branch voor de volgende release.
-
-<img width="707" height="434" alt="image" src="https://github.com/user-attachments/assets/64a19355-d07c-423b-9286-4e4d63204c5d" />
 
 ## Het creëren van een feature branch:
 
