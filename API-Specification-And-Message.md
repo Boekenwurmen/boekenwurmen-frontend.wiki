@@ -1,34 +1,57 @@
 # API Specification And Message
 
 ## About / What is?
-What is the API, who can use it and and how can it
-help. What can it do? History of versions, current
-version, pricing structures etc.
+This api will provide data for books and users.
 
 ## Resources
-Functionality supported (e.g Use Cases), resources,
-logical data object tree, (performance/throttling)
-limits, endpoints, etc.
+Ondersteunde use cases bevatten: lezen van boeken, account aanmaken, account bekijken
 
 ## How can it be accessed?
-URIs, Authentication & authorization process, where
-can they get a key etc.
+this can be accessed through a uri
 
 ## Example Messages
-Example message requests and message response
-(JSON, XML etc) with dummy representational data.
-
-## Code snippets
-*Code examples in common programming languages
-* not necessary for the project Semester 3 itself!
-
-## Example
+### `/books`
+```json
+meta:{
+  count:9,
+  title:'book ids',
+  url:'example.com'
+},
+data: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+### `/books/0`
+```json
+meta:{
+  count:9,
+  title:'book page ids',
+  url:'example.com'
+},
+data: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+### `/books/0/0`
 ```json
 meta:{
   count:1,
-  title:'hello',
+  title:'page story',
   url:'example.com'
 },
-data: {
-}
+data: "You walk through a sandy, windy desert. The wind blows sand in your eyes and you fall to the ground."
+```
+### `/books/0/0/options`
+```json
+meta:{
+  count:2,
+  title:'page options',
+  url:'example.com'
+},
+data: [
+  {
+    toPage:3, 
+    name:"You hit the ground out of frustation"
+  },
+  {
+    toPage:2, 
+    name:"You scream in pain from the sand in your eyes"
+  }
+]
 ```
