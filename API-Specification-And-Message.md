@@ -1,7 +1,7 @@
 # API Specification And Message
 
 ## About / What is?
-This api will provide data for books and users.
+Deze api zal data leveren van opgeslagen gebruikers en boeken
 
 ## Resources
 Ondersteunde use cases bevatten: lezen van boeken, account aanmaken, account bekijken
