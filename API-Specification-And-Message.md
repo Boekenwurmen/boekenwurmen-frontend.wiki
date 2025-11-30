@@ -1,15 +1,15 @@
-# API Specification And Message
+# API Specificatie en Message
 
-## About / What is?
+## Over/ Wat is?
 Deze api zal data leveren van opgeslagen gebruikers en boeken
 
 ## Resources
 Ondersteunde use cases bevatten: lezen van boeken, account aanmaken, account bekijken
 
-## How can it be accessed?
-this can be accessed through a uri
+## Hoe kan je het bereiken?
+Dit kan bereikt worden door een uri
 
-## Example Messages
+## Voorbeeld Messages
 ### `/books`
 ```json
 {
