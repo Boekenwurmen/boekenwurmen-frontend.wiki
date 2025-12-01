@@ -1,22 +1,26 @@
 # API Specificatie en Message
 
 ## Over/ Wat is?
-Deze api zal data leveren van opgeslagen gebruikers en boeken voor de boekenwurmen frontend.  
+Deze api zal data leveren van opgeslagen boeken voor de boekenwurmen frontend later zullen hier ook gebruikers aan worden toegevoegd.  
 
 ### /books
 to return an index of all book ids: {number[]}
 ### /books/{bookId}
 to get an index of all page ids: {number[]}
-### /{bookId}/{pageId}
+### /books/{bookId}/{pageId}
 to get the text on that page: {string}
 ### /books/{bookId}/{pageId}/options
 to get an array of objects that each have the properties "toPage" and "name" in other words: {{toPage: number, name: string}[]}
 
 ## Resources
-Ondersteunde use cases bevatten: lezen van boeken, account aanmaken, account bekijken.
+Ondersteunde use cases bevatten: lezen van boeken.
 
 ## Hoe kan je het bereiken?
 Dit kan bereikt worden door een uri.
+1. ga naar `/books` om te zien welke boeken routes er zijn
+2. ga naar `/books/{bookId}` om te zien welke pagina routes er zijn binnen dit boek
+3. ga naar `/books/{bookId}/{pageId}` om het verhaal van deze bladzijde te krijgen
+4. ga naar `/books/{bookId}/{pageId}/options` om alle verhaalkeuzes te krijgen op deze bladzijde
 
 ## Voorbeeld Messages
 ### `/books`
