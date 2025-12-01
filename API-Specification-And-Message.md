@@ -16,7 +16,7 @@ to get an array of objects that each have the properties "toPage" and "name" in 
 Ondersteunde use cases bevatten: lezen van boeken.
 
 ## Hoe kan je het bereiken?
-Dit kan bereikt worden door een uri.
+Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
 1. ga naar `/books` om te zien welke boeken routes er zijn
 2. ga naar `/books/{bookId}` om te zien welke pagina routes er zijn binnen dit boek
 3. ga naar `/books/{bookId}/{pageId}` om het verhaal van deze bladzijde te krijgen
