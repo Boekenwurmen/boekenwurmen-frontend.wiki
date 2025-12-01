@@ -59,7 +59,7 @@ FRONTEND user stories (75)
 58. Als speler wil ik een bug-report knop in instellingen.  
 59. Als speler wil ik een confetti-animatie bij het behalen van een zeldzame ending.  
 60. Als speler wil ik een “Terug naar hoofdstuk selectie” knop na een ending.  
-61. Als speler wil ik dat tekst langzaam in beeld fade in bij elke scène.  
+61. Als speler wil ik dat tekst langzaam in beeld komt bij elke scène alsof het soort voorgelezen wordt.  
 62. Als speler wil ik een mute-knop rechtsboven in het scherm.  
 63. Als speler wil ik dat de cursor verandert bij hover over keuzes.  
 64. Als speler wil ik een klein hartje-animatie zien bij romantische keuzes.  
