@@ -10,15 +10,6 @@ De API ondersteunde alleen het ophalen van boeken, ook kon er geen metadata opge
 #### Sprint 2 (huidig)
 De API ondersteund zowel het ophalen als boeken als het aanmaken, en inloggen van gebruikers en het ophalen en aanpassen van gebruikersgegevens.
 
-### /books
-to return an index of all book ids: `{number[]}`
-### /books/{bookId}
-to get an index of all page ids: `{number[]}`
-### /books/{bookId}/{pageId}
-to get the text on that page: `{string}`
-### /books/{bookId}/{pageId}/options
-to get an array of objects that each have the properties "toPage" and "name" in other words: `{{toPage: number, name: string}[]}`
-
 ## Resources
 ### Ondersteunde Functionaliteit
 Ondersteunde use cases bevatten: lezen van boeken, aanmaken van gebruikers, inloggen, en beheren van gebruikersgegevens.
