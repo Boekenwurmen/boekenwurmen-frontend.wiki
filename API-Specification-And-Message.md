@@ -12,6 +12,23 @@ to get the text on that page: {string}
 ### /books/{bookId}/{pageId}/options
 to get an array of objects that each have the properties "toPage" and "name" in other words: {{toPage: number, name: string}[]}
 
+| type | route | what |
+| --- | --- | --- |
+| post | `/clients/login` | login client |
+| get | `/clients` | get clients |
+| get | `/clients/{id}` | get client |
+| post | `/clients` | create client |
+| patch | `/clients/{id}` | update client |
+| post | `/clients/refresh` | refresh token |
+| post | `/clients/logout` | logout client |
+| get | `/books/` | get books |
+| get | `/books/introduction` | get introduction book |
+| get | `/books/{bookId}` | get pages |
+| get | `/books/{bookId}/metadata` | get book metadata |
+| get | `/books/{bookId}/{pageId}` | get story |
+| get | `/books/{bookId}/{pageId}/type` | get page type |
+| get | `/books/{bookId}/{pageId}/options` | get choices |
+
 ## Resources
 Ondersteunde use cases bevatten: lezen van boeken.
 
