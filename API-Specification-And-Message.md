@@ -21,7 +21,33 @@ to get an array of objects that each have the properties "toPage" and "name" in 
 
 ## Resources
 ### Ondersteunde Functionaliteit
-Ondersteunde use cases bevatten: lezen van boeken.
+Ondersteunde use cases bevatten: lezen van boeken, aanmaken van gebruikers, inloggen, en beheren van gebruikersgegevens.
+
+### Resources
+- **Books**: Narratieve content georganiseerd per boek en pagina
+- **Clients**: Gebruikersaccounts met authenticatie en profielgegevens
+- **Metadata**: Boekinformatie en paginatypen
+
+### Logical Data Object Tree
+```
+API
+├── /books
+│   ├── {bookId}
+│   │   ├── metadata
+│   │   └── {pageId}
+│   │       ├── story
+│   │       ├── type
+│   │       └── options
+│   └── introduction
+└── /clients
+  ├── {id}
+  ├── login
+  ├── logout
+  └── refresh
+```
+
+### Limieten
+Geen rate limiting in Sprint 2. Geen authenticatie vereist voor boek-routes.
 
 ## Hoe kan je het bereiken?
 Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
