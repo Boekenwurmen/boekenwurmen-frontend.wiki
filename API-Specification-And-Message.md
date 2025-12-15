@@ -1,7 +1,14 @@
 # API Specificatie en Message
 
 ## Over/ Wat is?
-Deze api zal data leveren van opgeslagen boeken voor de boekenwurmen frontend later zullen hier ook gebruikers aan worden toegevoegd.  
+Deze REST api zal data leveren van opgeslagen boeken voor de boekenwurmen frontend ook kan hiermee een gebruiker aangemaakt of ingelogd worden en gebruikersinformatie opgehaald of aangepast worden. Deze API kan hoort alleen gebruikt te worden door het Boekenwurmen ontwikkelteam voor de communicatie tussen de frontend en backend systemen. 
+
+### Versiegeschiedenis
+#### Sprint 1
+De API ondersteunde alleen het ophalen van boeken, ook kon er geen metadata opgehaald worden.
+
+#### Sprint 2 (huidig)
+De API ondersteund zowel het ophalen als boeken als het aanmaken, en inloggen van gebruikers en het ophalen en aanpassen van gebruikersgegevens.
 
 ### /books
 to return an index of all book ids: {number[]}
@@ -12,6 +19,18 @@ to get the text on that page: {string}
 ### /books/{bookId}/{pageId}/options
 to get an array of objects that each have the properties "toPage" and "name" in other words: {{toPage: number, name: string}[]}
 
+## Resources
+Ondersteunde use cases bevatten: lezen van boeken.
+
+## Hoe kan je het bereiken?
+Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
+1. ga naar `/books` om te zien welke boeken routes er zijn
+2. ga naar `/books/{bookId}` om te zien welke pagina routes er zijn binnen dit boek
+3. ga naar `/books/{bookId}/{pageId}` om het verhaal van deze bladzijde te krijgen
+4. ga naar `/books/{bookId}/{pageId}/options` om alle verhaalkeuzes te krijgen op deze bladzijde
+
+### URIs
+#### Boeken
 | Type | Route | What |
 | --- | --- | --- |
 | get | `/clients` | get clients |
@@ -22,6 +41,7 @@ to get an array of objects that each have the properties "toPage" and "name" in 
 | get | `/clients/{id}` | get client |
 | patch | `/clients/{id}` | update client |
 
+#### Gebruikers
 | Type | Route | What |
 | --- | --- | --- |
 | get | `/books/` | get books |
@@ -31,16 +51,6 @@ to get an array of objects that each have the properties "toPage" and "name" in 
 | get | `/books/{bookId}/{pageId}` | get story |
 | get | `/books/{bookId}/{pageId}/type` | get page type |
 | get | `/books/{bookId}/{pageId}/options` | get choices |
-
-## Resources
-Ondersteunde use cases bevatten: lezen van boeken.
-
-## Hoe kan je het bereiken?
-Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
-1. ga naar `/books` om te zien welke boeken routes er zijn
-2. ga naar `/books/{bookId}` om te zien welke pagina routes er zijn binnen dit boek
-3. ga naar `/books/{bookId}/{pageId}` om het verhaal van deze bladzijde te krijgen
-4. ga naar `/books/{bookId}/{pageId}/options` om alle verhaalkeuzes te krijgen op deze bladzijde
 
 ## Voorbeeld Messages
 ### `/books`
