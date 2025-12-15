@@ -15,9 +15,8 @@ De API ondersteund zowel het ophalen als boeken als het aanmaken, en inloggen va
 Ondersteunde use cases bevatten: lezen van boeken, aanmaken van gebruikers, inloggen, en beheren van gebruikersgegevens.
 
 ### Resources
-- **Books**: Narratieve content georganiseerd per boek en pagina
+- **Books**: Boeken waarvan elk boek metadata en bladzijden heeft en elke bladzijde tekst en opties.
 - **Clients**: Gebruikersaccounts met authenticatie en profielgegevens
-- **Metadata**: Boekinformatie en paginatypen
 
 ### Logical Data Object Tree
 ```
@@ -38,7 +37,7 @@ API
 ```
 
 ### Limieten
-Geen rate limiting in Sprint 2. Geen authenticatie vereist voor boek-routes.
+Geen rate limiting in Sprint 2. Geen authenticatie vereist voor boek-routes, wel voor het ophalen of bewerken van gebruikersinformatie.
 
 ## Hoe kan je het bereiken?
 Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
