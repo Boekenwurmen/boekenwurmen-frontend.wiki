@@ -7,8 +7,11 @@ Deze REST api zal data leveren van opgeslagen boeken voor de boekenwurmen fronte
 #### Sprint 1
 De API ondersteunde alleen het ophalen van boeken, ook kon er geen metadata opgehaald worden.
 
-#### Sprint 2 
+#### Sprint 2
 De API ondersteund zowel het ophalen als boeken als het aanmaken, en inloggen van gebruikers en het ophalen en aanpassen van gebruikersgegevens.
+
+#### Sprint 3 (huidig)
+De API ondersteund nu, naast de in voorgaande sprints genoemde functionaliteit, ook de mogelijkheid om voortgang, savepoints, woordenboek en vertalingen op te vragen of te beheren en de mogelijkheid om als admin in te loggen waarna je inhoud kan wijzigen.
 
 ## Resources
 ### Ondersteunde Functionaliteit
@@ -16,25 +19,11 @@ Ondersteunde use cases bevatten: lezen van boeken, aanmaken van gebruikers, inlo
 
 ### Resources
 - **Books**: Boeken waarvan elk boek metadata en bladzijden heeft en elke bladzijde tekst en opties.
-- **Clients**: Gebruikersaccounts met authenticatie en profielgegevens
-
-### Logical Data Object Tree
-```
-API
-├── /books
-│   ├── {bookId}
-│   │   ├── metadata
-│   │   └── {pageId}
-│   │       ├── story
-│   │       ├── type
-│   │       └── options
-│   └── introduction
-└── /clients
-  ├── {id}
-  ├── login
-  ├── logout
-  └── refresh
-```
+- **Clients**: Gebruikersaccounts met authenticatie en profielgegevens.
+- **Progress** en **Savepoints**: Voortgang binnen een verhaal kan opgevraagd worden.
+- **Dictionary**: Mogelijkheid om een definitie op te vragen van een lijst woorden die in verhalen voor kunnen komen.
+- **Translation**: Toegang tot vertalingen van een lijst woorden die op de site voor komen in talen als Nederlands, Engels en Duits.
+- **Admin**: Adminaccounts met authenticatie en profielgegevens.
 
 ### Limieten
 Geen rate limiting in Sprint 2. Geen authenticatie vereist voor boek-routes, wel voor het ophalen of bewerken van gebruikersinformatie.
@@ -43,34 +32,134 @@ Geen rate limiting in Sprint 2. Geen authenticatie vereist voor boek-routes, wel
 Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
 
 ### URIs
-De uri's beginnen op het webaddres van de backend server, momenteel is dit vaak lokaal op `http://localhost:3012`.
+De uri's beginnen op het webaddres van de backend server, momenteel is dit voor ontwikkelaars op `http://localhost:3012` of intern op `http://backend:3012`.
 
-#### Gebruikers
+## API Routes Overzicht
+
+#### Root
 | Type | Route | Wat |
 | --- | --- | --- |
-| get | `/clients` | get clients |
-| post | `/clients` | create client |
-| post | `/clients/login` | login client |
-| post | `/clients/logout` | logout client |
-| post | `/clients/refresh` | refresh token |
-| get | `/clients/{id}` | get client |
-| patch | `/clients/{id}` | update client |
+| GET | `/` | Haal overzicht van beschikbare routes op |
+
+---
+
+#### Gebruikers (Clients)
+| Type | Route | Wat |
+| --- | --- | --- |
+| POST | `/clients` | Registreer een nieuwe client |
+| POST | `/clients/login` | Login als client |
+| POST | `/clients/refresh` | Vernieuw access token |
+| POST | `/clients/logout` | Logout client |
+| POST | `/clients/reset-request` | Start wachtwoord reset |
+| POST | `/clients/reset` | Reset wachtwoord met code |
+| POST | `/clients/reset-direct` | Directe wachtwoord reset |
+| GET | `/clients` | Haal alle clients op |
+| GET | `/clients/:id` | Haal publiek clientprofiel op |
+| PATCH | `/clients/:id` | Update clientgegevens |
+
+---
 
 #### Boeken
 | Type | Route | Wat |
 | --- | --- | --- |
-| get | `/books/` | om te zien welke boeken routes er zijn |
-| get | `/books/introduction` | om de route van het introductieboek te verkrijgen |
-| get | `/books/{bookId}` | om te zien welke pagina routes er zijn binnen dit boek |
-| get | `/books/{bookId}/metadata` | om de metadata van dit boek te verkrijgen |
-| get | `/books/{bookId}/{pageId}` | om het verhaal van deze bladzijde te krijgen |
-| get | `/books/{bookId}/{pageId}/type` | om het pagina type te verkrijgen, dit verteld frontend hoe er met deze pagina om moet worden gegaan |
-| get | `/books/{bookId}/{pageId}/options` | om alle verhaalkeuzes te krijgen op deze bladzijde |
+| GET | `/books` | Haal alle boeken op |
+| GET | `/books/introduction` | Haal introductieboek op |
+| GET | `/books/:bookId` | Haal alle pagina’s van een boek op |
+| GET | `/books/:bookId/metadata` | Haal boek metadata (vertaald) op |
+| GET | `/books/:bookId/:pageId` | Haal verhaalpagina op |
+| GET | `/books/:bookId/:pageId/type` | Haal paginatype op |
+| GET | `/books/:bookId/:pageId/options` | Haal keuzes van pagina op |
+
+---
+
+#### Progressie
+| Type | Route | Wat |
+| --- | --- | --- |
+| GET | `/progress/:clientId` | Haal alle voortgang van client op |
+| GET | `/progress/:clientId/:bookId` | Haal voortgang van boek op |
+| PATCH | `/progress/:clientId/:bookId` | Update voortgang van boek |
+
+---
+
+#### Savepoints
+| Type | Route | Wat |
+| --- | --- | --- |
+| GET | `/savepoints/:clientId/:bookId` | Haal savepoints van boek op |
+| POST | `/savepoints/:clientId/:bookId` | Maak een savepoint |
+| DELETE | `/savepoints/:savepointId` | Verwijder savepoint |
+
+---
+
+#### Woordenboek
+| Type | Route | Wat |
+| --- | --- | --- |
+| GET | `/dictionary` | Haal woordenlijst op |
+| GET | `/dictionary/:word` | Haal woorddefinitie op |
+
+---
+
+#### Vertalingen
+| Type | Route | Wat |
+| --- | --- | --- |
+| GET | `/translation/languages` | Haal beschikbare talen op |
+| GET | `/translation/cache/stats` | Haal vertaalcache statistieken op |
+| POST | `/translation/cache/clear` | Wis vertaalcache |
+| GET | `/translation/ui/:lang` | Haal UI-vertalingen op |
+
+---
+
+#### Admin – Authenticatie
+| Type | Route | Wat |
+| --- | --- | --- |
+| POST | `/admin/login` | Admin login |
+| POST | `/admin/logout` | Admin logout |
+| POST | `/admin/refresh` | Vernieuw admin token |
+| GET | `/admin/me` | Haal huidige admin op |
+
+---
+
+#### Admin – Clients
+| Type | Route | Wat |
+| --- | --- | --- |
+| GET | `/admin/clients` | Haal alle clients op |
+| PUT | `/admin/clients/:id` | Update client |
+| DELETE | `/admin/clients/:id` | Verwijder client |
+
+---
+
+#### Admin – Boeken
+| Type | Route | Wat |
+| --- | --- | --- |
+| GET | `/admin/books` | Haal alle boeken op |
+| GET | `/admin/books/:bookId` | Haal boek op |
+| POST | `/admin/books` | Maak nieuw boek |
+| PUT | `/admin/books/:bookId` | Update boek |
+| DELETE | `/admin/books/:bookId` | Verwijder boek |
+| PUT | `/admin/books/introduction` | Stel introductieboek in |
+
+---
+
+#### Admin – Pagina’s
+| Type | Route | Wat |
+| --- | --- | --- |
+| POST | `/admin/books/:bookId/pages` | Voeg pagina toe aan boek |
+| PUT | `/admin/books/:bookId/pages/:pageId` | Update pagina |
+| DELETE | `/admin/books/:bookId/pages/:pageId` | Verwijder pagina |
 
 ### Authenticatie en Authorisatieproces
-Stuur een post request naar `/clients/login`.
+#### Inloggen
+Stuur een post aanvraag naar `/clients/login` of `/admin/login` om als gebruiker of administrator in te loggen.
+#### Ingelogd blijven
+| POST | `/clients/refresh` | Vernieuw access token |
+| POST | `/admin/refresh` | Vernieuw admin token |
+#### Uitloggen
+| POST | `/clients/logout` | Logout client |
+| POST | `/admin/logout` | Admin logout |
+
+## Error Handling
 
 ## Voorbeeld Messages
+### `/`
 ### `/books`
 ```json
 {
@@ -124,17 +213,5 @@ Stuur een post request naar `/clients/login`.
       name:"You scream in pain from the sand in your eyes"
     }
   ]
-}
-```
-## Voorbeeld Json-message: 
-```json 
-{
-  "NODE_ENV": "production",
-  "PORT": 3012,
-  "DATABASE_URL": "file:./prisma/clients.db",
-  "JWT_SECRET": "dev-access-secret-change-me",
-  "JWT_REFRESH_SECRET": "dev-refresh-secret-change-me",
-  "JWT_ACCESS_EXPIRES": "15m",
-  "JWT_REFRESH_EXPIRES": "7d"
 }
 ```
