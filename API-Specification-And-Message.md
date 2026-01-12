@@ -7,7 +7,7 @@ Deze REST api zal data leveren van opgeslagen boeken voor de boekenwurmen fronte
 #### Sprint 1
 De API ondersteunde alleen het ophalen van boeken, ook kon er geen metadata opgehaald worden.
 
-#### Sprint 2 (huidig)
+#### Sprint 2 
 De API ondersteund zowel het ophalen als boeken als het aanmaken, en inloggen van gebruikers en het ophalen en aanpassen van gebruikersgegevens.
 
 ## Resources
@@ -126,3 +126,14 @@ Stuur een post request naar `/clients/login`.
   ]
 }
 ```
+
+## Voorbeeld Json-message: 
+{
+  "NODE_ENV": "production",
+  "PORT": 3012,
+  "DATABASE_URL": "file:./prisma/clients.db",
+  "JWT_SECRET": "dev-access-secret-change-me",
+  "JWT_REFRESH_SECRET": "dev-refresh-secret-change-me",
+  "JWT_ACCESS_EXPIRES": "15m",
+  "JWT_REFRESH_EXPIRES": "7d"
+}
