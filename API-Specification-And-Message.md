@@ -126,8 +126,8 @@ Stuur een post request naar `/clients/login`.
   ]
 }
 ```
-
 ## Voorbeeld Json-message: 
+```json 
 {
   "NODE_ENV": "production",
   "PORT": 3012,
@@ -137,3 +137,4 @@ Stuur een post request naar `/clients/login`.
   "JWT_ACCESS_EXPIRES": "15m",
   "JWT_REFRESH_EXPIRES": "7d"
 }
+```
