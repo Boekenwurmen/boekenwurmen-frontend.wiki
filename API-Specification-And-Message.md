@@ -1,7 +1,7 @@
 # API Specificatie en Message
 
 ## Over/Wat is?
-Deze REST api zal data leveren van opgeslagen boeken voor de boekenwurmen frontend ook kan hiermee een gebruiker aangemaakt of ingelogd worden en gebruikersinformatie opgehaald of aangepast worden. Deze API kan hoort alleen gebruikt te worden door het Boekenwurmen ontwikkelteam voor de communicatie tussen de frontend en backend systemen. 
+Deze REST api zal data leveren van opgeslagen boeken voor de boekenwurmen frontend ook kan hiermee een gebruiker aangemaakt of ingelogd worden en gebruikersinformatie opgehaald of aangepast worden. Deze API kan hoort alleen gebruikt te worden door het Boekenwurmen ontwikkelteam voor de communicatie tussen de frontend en backend systemen.
 
 ### Versiegeschiedenis
 #### Sprint 1
@@ -11,7 +11,7 @@ De API ondersteunde alleen het ophalen van boeken, ook kon er geen metadata opge
 De API ondersteund zowel het ophalen als boeken als het aanmaken, en inloggen van gebruikers en het ophalen en aanpassen van gebruikersgegevens.
 
 #### Sprint 3 (huidig)
-De API ondersteund nu, naast de in voorgaande sprints genoemde functionaliteit, ook de mogelijkheid om voortgang, savepoints, woordenboek en vertalingen op te vragen of te beheren en de mogelijkheid om als admin in te loggen waarna je inhoud kan wijzigen.
+De API ondersteund nu, naast de in voorgaande sprints genoemde functionaliteit, ook de mogelijkheid om voortgang, savepoints, woordenboek en vertalingen op te vragen of te beheren en de mogelijkheid om als administrator in te loggen waarna je boeken en gebruikers kan beheren.
 
 ## Resources
 ### Ondersteunde Functionaliteit
@@ -20,16 +20,16 @@ Ondersteunde use cases bevatten: lezen van boeken, aanmaken van gebruikers, inlo
 ### Resources
 - **Books**: Boeken waarvan elk boek metadata en bladzijden heeft en elke bladzijde tekst en opties.
 - **Clients**: Gebruikersaccounts met authenticatie en profielgegevens.
-- **Progress** en **Savepoints**: Voortgang binnen een verhaal kan opgevraagd worden.
+- **Progress** en **Savepoints**: Voortgang binnen een verhaal kan opgeslagen en opgevraagd worden.
 - **Dictionary**: Mogelijkheid om een definitie op te vragen van een lijst woorden die in verhalen voor kunnen komen.
 - **Translation**: Toegang tot vertalingen van een lijst woorden die op de site voor komen in talen als Nederlands, Engels en Duits.
 - **Admin**: Adminaccounts met authenticatie en profielgegevens.
 
 ### Limieten
-Geen rate limiting in Sprint 2. Geen authenticatie vereist voor boek-routes, wel voor het ophalen of bewerken van gebruikersinformatie.
+Geen rate limiting. Geen authenticatie vereist voor boek-routes, wel voor het ophalen of bewerken van gebruikersinformatie.
 
 ## Hoe kan je het bereiken?
-Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in deze versie geen authenticatie nodig om dit te kunnen zien.
+Dit kan bereikt worden door een get request te sturen naar een uri zoals hieronder weergegeven. Er is in voor de meeste routes geen authenticatie nodig om ze te benaderen, uitzonderingen zijn alle routes met `/clients` en `/admin` hoe deze authenticatie verloopt wordt uitgelegd in sectie "authenticatie en authorisatie".
 
 ### URIs
 De uri's beginnen op het webaddres van de backend server, momenteel is dit voor ontwikkelaars op `http://localhost:3012` of intern op `http://backend:3012`.
@@ -147,71 +147,232 @@ De uri's beginnen op het webaddres van de backend server, momenteel is dit voor 
 | DELETE | `/admin/books/:bookId/pages/:pageId` | Verwijder pagina |
 
 ### Authenticatie en Authorisatieproces
+#### Gebruikersaccount aanmaken
+Stuur een postaanvraag naar `/clients` met een request body als onderstaand met een unieke username als "name" en een wachtwoord langer dan tien tekens als "code". Je kan geen adminaccount aanmaken, er bestaat al minimaal een admin account wiens inloggegevens gedeeld worden met administrators.
+
+##### Voorbeeld request body (x-www-form-urlencoded) om een gebruikersaccount aan te maken.
+| Key | Value |
+|---|---|
+| name | me |
+| code | 1234567890 |
+
 #### Inloggen
-Stuur een post aanvraag naar `/clients/login` of `/admin/login` om als gebruiker of administrator in te loggen.
-#### Ingelogd blijven
-| POST | `/clients/refresh` | Vernieuw access token |
-| POST | `/admin/refresh` | Vernieuw admin token |
-#### Uitloggen
-| POST | `/clients/logout` | Logout client |
-| POST | `/admin/logout` | Admin logout |
+Stuur een post aanvraag naar `/clients/login` of `/admin/login` om als gebruiker of administrator in te loggen met je gebruikersnaam of -e-mail en wachtwoord in de data body zoals onderstaand.
 
-## Error Handling
+##### Voorbeeld request body (x-www-form-urlencoded) om als gebruiker in te loggen.
+| Key | Value |
+|---|---|
+| name | me |
+| code | 1234567890 |
 
-## Voorbeeld Messages
-### `/`
-### `/books`
+##### Voorbeeld request body (x-www-form-urlencoded) om als een admin in te loggen.
+| Key | Value |
+|---|---|
+| email | admin@boekenwurmen.nl |
+| password | 123456 |
+
+## Voorbeeld messages en error handling
+### Successvolle requests
+#### GET `/`
+ - status: 200
 ```json
 {
-  meta:{
-    count:9,
-    title:'book ids',
-    url:'example.com'
-  },
-  data: [1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-```
-### `/books/0`
-```json
-{
-  meta:{
-    count:9,
-    title:'book page ids',
-    url:'example.com'
-  },
-  data: [1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-```
-### `/books/0/0`
-```json
-{
-  meta:{
-    count:1,
-    title:'page story',
-    url:'example.com'
-  },
-  data: {
-    story: "You walk through a sandy, windy desert. The wind blows sand in your eyes and you fall to the ground."
-  }
-}
-```
-### `/books/0/0/options`
-```json
-{
-  meta:{
-    count:2,
-    title:'page options',
-    url:'example.com'
-  },
-  data: [
-    {
-      toPage:3, 
-      name:"You hit the ground out of frustation"
+    "meta": {
+        "count": 3,
+        "title": "root index",
+        "url": "/"
     },
-    {
-      toPage:2, 
-      name:"You scream in pain from the sand in your eyes"
+    "data": [
+        "/clients",
+        "/books",
+        "/dictionary"
+    ]
+}
+```
+#### GET `/books`
+ - status: 200
+```json
+{
+    "meta": {
+        "count": 1,
+        "title": "book index",
+        "url": "/books/"
+    },
+    "data": [
+        "/1"
+    ]
+}
+```
+#### GET `/books/1`
+ - status: 200
+```json
+{
+    "meta": {
+        "count": 30,
+        "title": "page index",
+        "url": "/books/1/"
+    },
+    "data": [
+        "/0",
+        "/1",
+        "/2",
+        "/3",
+        "/4",
+        "/5",
+        "/6",
+        "/7",
+        "/8",
+        "/9",
+        "/10",
+        "/11",
+        "/12",
+        "/13",
+        "/14",
+        "/15",
+        "/16",
+        "/17",
+        "/18",
+        "/19",
+        "/20",
+        "/21",
+        "/22",
+        "/23",
+        "/24",
+        "/25",
+        "/26",
+        "/27",
+        "/28",
+        "/29"
+    ]
+}
+```
+#### GET `/books/1/0`
+ - status: 200
+```json
+{
+    "meta": {
+        "count": 1,
+        "title": "story",
+        "url": "/books/1/0/"
+    },
+    "data": {
+        "books": "Je ontwaakt in een lichtflits: je bent terug in de middeleeuwen. Je timer op je pols toont dat je nog één uur hebt voor je automatisch terugteleporteert naar het heden. Je missie: een middeleeuws document ophalen dat je toekomst kan redden."
     }
+}
+```
+#### GET `/books/0/0/options`
+ - status: 200
+```json
+{
+    "meta": {
+        "count": 1,
+        "title": "choices",
+        "url": "/books/1/0/options"
+    },
+    "data": {
+        "books": [
+            {
+                "toPage": 1,
+                "type": "page",
+                "name": "Oriënteer je in het dorp"
+            },
+            {
+                "toPage": 2,
+                "type": "page",
+                "name": "Zoek direct het kasteel op"
+            }
+        ]
+    }
+}
+```
+#### GET `http://localhost:3012/dictionary`
+ - status: 200
+```json
+{
+  "meta": {
+    "count": 28,
+    "title": "word list",
+    "url": "/dictionary"
+  },
+  "data": [
+    "hatch",
+    "desert",
+    "makeshift",
+    "bandage",
+    "librarian",
+    "scramble",
+    "codeword",
+    "nickname",
+    "register",
+    "throat",
+    "katapulteerd",
+    "teleporteert",
+    "timer",
+    "pols",
+    "perkament",
+    "archief",
+    "archivaris",
+    "stropers",
+    "taverne",
+    "zegel",
+    "teleportatie",
+    "climax",
+    "protagonist",
+    "antagonist",
+    "epiloog",
+    "metafoor",
+    "symboliek",
+    "anachronisme"
   ]
 }
 ```
+#### GET `http://localhost:3012/dictionary/hatch`
+ - status: 200
+```json
+{
+    "meta": {
+        "count": 1,
+        "title": "definition",
+        "url": "/dictionary/hatch"
+    },
+    "data": {
+        "wordType": "znw.",
+        "translation": "luik",
+        "definition": "Een klein deurtje in de vloer of muur waardoor je naar een andere ruimte kunt komen.",
+        "example": "Hij legde zijn oor tegen het luik en hoorde stromend water."
+    }
+}
+```
+#### POST `http://localhost:3012/clients/`
+##### request body (x-www-form-urlencoded)
+| Key | Value |
+|---|---|
+| name | me |
+| code | 1234567890 |
+##### response
+- status: 201
+### Error handling
+#### GET `http://localhost:3012/dictionary/theepot`
+- status: 404
+```json
+{
+    "meta": {
+        "count": 1,
+        "title": "Could not get the definition you requested",
+        "url": "/dictionary/theepot"
+    },
+    "data": {
+        "message": "Word not found"
+    }
+}
+```
+#### GET `http://localhost:3012/theepot`
+- status: 404
+#### POST `http://localhost:3012/clients/`
+##### request body (x-www-form-urlencoded)
+| Key | Value |
+|---|---|
+| name | meme |
+| code | 1234 |
+##### response
+- status: 400
