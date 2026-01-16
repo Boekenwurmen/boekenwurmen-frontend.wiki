@@ -4,6 +4,10 @@
 
 Deze repository maakt gebruik van het Gitflow branching model, een gestructureerde aanpak voor projecten die regelmatig releases oplevert. Het doel van dit model is om de development te scheiden van de stabiele releases.
 
+## Waarom dit branching model is gekozen
+
+We hebben gekozen voor het Gitflow branching model omdat dit model duidelijke structuur en overzicht biedt binnen een teamproject. Door development, releases en hotfixes strikt te scheiden, blijft de `main`-branch altijd stabiel en productie-klaar, terwijl er in `develop` veilig aan nieuwe functionaliteiten gewerkt kan worden. Dit verkleint de kans op fouten in productie, maakt samenwerken overzichtelijker en zorgt ervoor dat releases en bugfixes gecontroleerd en voorspelbaar verlopen.
+
 # Het model werkt met twee permanente branches:
   
 ### **Main**:  
