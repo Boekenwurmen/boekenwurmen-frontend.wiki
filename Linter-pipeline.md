@@ -1,11 +1,14 @@
-# ESLint Configuratie – Teamstandaarden
+## 2.2 Linter toegevoegd en aangepast aan teamstandaard
 
-Ons `.eslintrc.cjs` bestand is aangepast om te voldoen aan de specifieke codeerstandaarden van het Boekenwurmen-team. Belangrijke aanpassingen zijn:  
+Er is een linter toegevoegd aan de pipeline en aangepast zodat deze aansluit bij de coding standards van het team. De configuratie is bijgewerkt met specifieke afspraken over de opmaak en kwaliteit van de code:
 
-- **TypeScript Support:**  
-  We gebruiken de TypeScript parser en de `@typescript-eslint` plugin voor betere type-checking en linting van TypeScript code.
+- **Opmaakregels aangepast:** bijvoorbeeld spaties in arrays, maximaal aantal karakters per regel, geen onnodige lege regels, altijd enkele quotes en verplichte indentering van 2 spaties.
+- **Naamgevingsconventies vastgelegd:** variabelen in camelCase of UPPER_CASE, typenamen in PascalCase, en toegestane leading underscores voor private properties/parameters.
+- **TypeScript-specifieke regels toegevoegd:** gebruik van expliciete types, expliciete toegankelijkheid van leden, geen `any` types, en typedef verplicht voor variabelen en parameters.
+- **Documentatie en import:** jsdoc-documentatie niet verplicht voor constructors en methoden, plugin voor imports toegevoegd, bestandsnamen plugin toegevoegd.
+- **Uitzonderingen en ignores ingesteld:** node_modules, build, dist, en type declaration files worden uitgesloten van linting.
 
-- **Eigen Stijlregels:**  
+Deze instellingen zorgen ervoor dat de codebase consistent blijft, en dat de lint-controle zowel lokaal als in de CI wordt uitgevoerd volgens de teamafspraken.
   Regels voor bijvoorbeeld spaties, quotes, en maximale regellengte zijn afgestemd op onze voorkeuren (zoals 2 spaties voor indentatie en maximaal 100 tekens per regel).
 
 - **Strikte Typing:**  
