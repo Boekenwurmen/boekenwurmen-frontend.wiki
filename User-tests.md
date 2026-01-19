@@ -1,4 +1,5 @@
 Sprint 1
+
 2 unit tests en 1 E2E test opgezet
 Focus op het werkend krijgen van de test infrastructuur (Vitest + Playwright)
 
@@ -8,6 +9,7 @@ Focus op het werkend krijgen van de test infrastructuur (Vitest + Playwright)
 
 
 Sprint 2
+
 Uitgebreid naar 7 tests over 4 testbestanden
 Code coverage geïntroduceerd: ~57% statements, ~59% lines
 Componenten Stories.svelte en TypeWriter.svelte toegevoegd aan tests
@@ -16,6 +18,7 @@ Componenten Stories.svelte en TypeWriter.svelte toegevoegd aan tests
 
 
 Sprint 3
+
 Nieuwe component T.svelte toegevoegd met 68.75% coverage
 i18n (meertaligheid) module toegevoegd aan testdekking
 Stabiele coverage rond 55-57% behouden
