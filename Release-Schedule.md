@@ -21,9 +21,9 @@ We volgen een **sprint-gebaseerde release cyclus**:
 | v0.2 | 15 dec 2025 | Minor | Login, accounts, library, tutorial | ✅ Released |
 | v0.3 | (onderdeel v1.0) | Minor | Mobile support, woorduitleg, admin page | ✅ Released |
 | **v1.0** | 12 jan 2026 | **Major** | Eerste productie-release, alle kernfunctionaliteit | ✅ Released |
-| v1.1 | feb 2026 | Minor | Bugfixes, performance verbeteringen | 📋 Gepland |
-| v1.2 | mrt 2026 | Minor | Nieuwe verhalen, UI verbeteringen | 📋 Gepland |
-| **v2.0** | mei 2026 | **Major** | Nieuwe grote features (TBD) | 📋 Gepland |
+| v1.1 |  24 jan 2026 | Minor | Bugfixes, performance verbeteringen | ✅ Released |
+| v1.2 | 15 jan 2026 | Minor | Nieuwe verhalen, UI verbeteringen | ✅ Released |
+| **v2.0** | jan 2026 | **Major** | Nieuwe grote features (TBD) | 📋 Gepland |
 
 ---
 
