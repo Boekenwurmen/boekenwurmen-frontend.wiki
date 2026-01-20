@@ -29,7 +29,7 @@ We volgen een **sprint-gebaseerde release cyclus**:
 
 ## Coördinatie met Stakeholders
 
-### Eindgebruikers (Basisschool/Leerkrachten)
+### Eindgebruikers (school/Leerkrachten)
 - **Feedback momenten**: Na elke major release (v1.0, v2.0, etc.)
 - **Demo sessies**: 1x per maand of na significante updates
 - **Communicatiekanaal**: [Discord / E-mail / Meetings]
@@ -37,7 +37,7 @@ We volgen een **sprint-gebaseerde release cyclus**:
 ### Ontwikkelteam
 - **Sprint planning**: Start van elke sprint
 - **Sprint review**: Einde van elke sprint (release kandidaat)
-- **Retrospective**: Na elke release
+- **Retrospective**: elke twee weken
 
 ---
 
