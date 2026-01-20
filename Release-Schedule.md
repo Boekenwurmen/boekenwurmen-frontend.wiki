@@ -73,9 +73,9 @@ We gebruiken **Semantic Versioning (SemVer)**:
 
 ## Contact
 Voor vragen over de release planning, neem contact op met:
-- **Product Owner**: [naam]
-- **Scrum Master**: [naam]
-- **Tech Lead**: [naam]
+- **Product Owner**: [Gijs-Achraf-Damian-Boaz-Saeed]
+- **Scrum Master**: [Achraf]
+- **Tech Lead**: [Boaz]
 
 ---
 
