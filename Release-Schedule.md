@@ -1,7 +1,7 @@
 # Release Schedule - Boekenwurmen Frontend
 
 ## Overzicht
-Dit document beschrijft de release planning voor de lange termijn van het Boekenwurmen project.  De planning is gecoördineerd met zowel eindgebruikers (de basisschool en leerkrachten) als het ontwikkelteam.
+Dit document beschrijft de release planning voor de lange termijn van het Boekenwurmen project.  De planning is gecoördineerd met zowel eindgebruikers ( school en leerkrachten) als het ontwikkelteam.
 
 ---
 
