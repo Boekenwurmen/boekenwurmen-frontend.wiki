@@ -1,1 +1,0 @@
-4 (Release Management) 3.1 (Bachelor) A (release schedule) planning is made for the long run, co-ordinated with the end user and developers.
